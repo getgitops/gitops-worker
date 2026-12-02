@@ -1,12 +1,10 @@
 # syntax=docker/dockerfile:1
-# TODO: switch `bun install` to `bun install --frozen-lockfile` once bun.lock is committed
-# (needs @getgitops/scanner published on npm, see README).
 
 FROM node:22-alpine AS build
 WORKDIR /app
 RUN npm install -g bun@1
-COPY package.json bun.lock* ./
-RUN bun install
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN bun run build
@@ -14,8 +12,8 @@ RUN bun run build
 FROM node:22-alpine AS deps
 WORKDIR /app
 RUN npm install -g bun@1
-COPY package.json bun.lock* ./
-RUN bun install --production
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --production
 
 # Scanner binaries (pinned versions, SHA-256 verified by @getgitops/scanner) and the Trivy DB.
 FROM node:22-alpine AS tools

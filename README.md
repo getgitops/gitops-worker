@@ -2,18 +2,14 @@
 
 Worker de análisis de GitOps Code Report (descubrimiento de repositorios, getgitops/gitops#150). Pide trabajos a GitOps, clona el repositorio, ejecuta Trivy, Syft y Gitleaks con [`@getgitops/scanner`](https://github.com/getgitops/gitops-cli/tree/main/packages/scanner) y devuelve los resultados. No tiene acceso a GitDB ni identidad de usuario: solo conoce la API interna descrita en `docs/analysis-workers.md` del repo `gitops` y el [ADR 0007](https://github.com/getgitops/gitops/blob/main/docs/adr/0007-repo-discovery.md).
 
-## Estado
-
-`@getgitops/scanner` (0.1.0) aún no está publicado en npm. Hasta entonces `bun install` falla en CI y el `docker build` también. Para desarrollar en local, compila el paquete en `gitops-cli` y enlázalo a mano:
+## Desarrollo local
 
 ```sh
-(cd ../gitops-cli && npm run build -w @getgitops/scanner)
-bun install            # falla por el scanner: instala sin esa dependencia, p. ej. quitándola un momento de package.json
-mkdir -p node_modules/@getgitops
-ln -s "$PWD/../gitops-cli/packages/scanner" node_modules/@getgitops/scanner
+bun install
+bun run test
 ```
 
-`bun.lock` no se commitea por la misma razón. Cuando el paquete esté en npm: `bun install`, commit de `bun.lock` y pasar CI y Dockerfile a `--frozen-lockfile`.
+El scanner viene de npm ([`@getgitops/scanner`](https://www.npmjs.com/package/@getgitops/scanner)). Para probar cambios suyos sin publicar, enlázalo desde `gitops-cli` (`npm run build -w @getgitops/scanner` y `bun link`).
 
 ## Cómo funciona
 
