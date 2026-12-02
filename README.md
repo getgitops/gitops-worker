@@ -9,7 +9,7 @@ bun install
 bun run test
 ```
 
-El scanner viene de npm ([`@getgitops/scanner`](https://www.npmjs.com/package/@getgitops/scanner)). Para probar cambios suyos sin publicar, enlázalo desde `gitops-cli` (`npm run build -w @getgitops/scanner` y `bun link`).
+El scanner viene de npm ([`@getgitops/scanner`](https://www.npmjs.com/package/@getgitops/scanner)). Para probar cambios suyos sin publicar, compílalo en `gitops-cli` (`npm run build -w @getgitops/scanner`) y sustituye `node_modules/@getgitops/scanner` por un symlink a `packages/scanner` (sin tocar `package.json` ni `bun.lock`).
 
 ## Cómo funciona
 

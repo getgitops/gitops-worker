@@ -6,7 +6,7 @@ Worker de análisis de GitOps Code Report (ADR 0007 y `docs/analysis-workers.md`
 
 `bun install`, `bun run lint`, `bun run typecheck`, `bun run test`, `bun run build`, `bun run format`. Ejecuta lint, typecheck y test antes de cada commit.
 
-`@getgitops/scanner` aún no está en npm: para desarrollar, compílalo en `gitops-cli` (`npm run build -w @getgitops/scanner`) y enlázalo a mano con `ln -s <gitops-cli>/packages/scanner node_modules/@getgitops/scanner`. No uses `bun link` ni `bun add`: tocarían `package.json` y `bun.lock`. No se commitea `bun.lock` hasta que el paquete esté publicado.
+`@getgitops/scanner` viene de npm y `bun.lock` está commiteado (CI y Docker usan `--frozen-lockfile`). Para probar cambios del scanner sin publicarlo, compílalo en `gitops-cli` (`npm run build -w @getgitops/scanner`) y sustituye a mano `node_modules/@getgitops/scanner` por un symlink a `<gitops-cli>/packages/scanner`. No uses `bun link` ni `bun add`: tocarían `package.json` y `bun.lock`.
 
 ## Versión y release
 
